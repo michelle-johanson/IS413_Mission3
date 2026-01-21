@@ -12,8 +12,9 @@ class Program
         Console.WriteLine("Please enter a quote to analyze: ");
         quote = Console.ReadLine();
         
-        Console.WriteLine($"Quote: {quote}");
         Console.WriteLine($"Number of Words: {wt.WordCounter(quote)}");
         Console.WriteLine($"Number of Characters: {wt.CharacterCounter(quote)}");
+        Console.WriteLine($"Alphabet: ");
+        wt.AlphabetCounter(quote);
     }
 }

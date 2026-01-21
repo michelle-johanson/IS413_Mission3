@@ -14,15 +14,30 @@ internal class WordTools
 
     public int CharacterCounter(string words)
     {
-        int characterCount = 0;
-        
-        characterCount = words.Length;
-        
-        return characterCount;
+        return words.Length;
     }
 
-    public string AlphabetCounter(string words)
+    public void AlphabetCounter(string words)
     {
+        int[] letters = new int[26]; // For the alphabet, beginning with 'a' and going to 'z'
         
+        // Loop through the entire string
+        for (int i = 0; i < words.Length; i++)
+        {
+            char c = words[i];
+            c = Char.ToLower(c);
+            
+            if (c >= 97 && c <= 122) // Check to make sure it is a lower case letter using ASCII values
+            {
+                letters[(c - 97)]++;
+            }
+        }
+        
+        // Print results from the array
+        for (int i = 0; i < letters.Length; i++)
+        {
+            char letter = (char)(i + 97);
+            Console.WriteLine($"{letter}: {letters[i]}");
+        }
     }
 }
