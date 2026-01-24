@@ -2,27 +2,28 @@ namespace Mission3;
 
 internal class FoodItem
 {
-    public string Name { get; }
-    public string Category { get; }
-    public int Quantity { get; private set; }
-    public DateTime ExpirationDate { get; }
+    // Initialize Variables
+    public string name = "";
+    public string category = "";
+    public int quantity = 0;
+    public DateTime expirationDate = DateTime.Today;
 
     public FoodItem(string name, string category, int quantity, DateTime expirationDate)
     {
-        Name = name;
-        Category = category;
-        Quantity = quantity;
-        ExpirationDate = expirationDate;
+        this.name = name;
+        this.category = category;
+        this.quantity = quantity;
+        this.expirationDate = expirationDate;
     }
 
     public bool IsExpired()
     {
-        return ExpirationDate.Date < DateTime.Today;
+        return expirationDate.Date < DateTime.Today;
     }
 
     public override string ToString()
     {
         string expiredTag = IsExpired() ? " (EXPIRED)" : "";
-        return $"{Name} | {Category} | Qty: {Quantity} | Expires: {ExpirationDate:yyyy-MM-dd}{expiredTag}";
+        return $"{name} | {category} | Qty: {quantity} | Expires: {expirationDate:yyyy-MM-dd}{expiredTag}";
     }
 }

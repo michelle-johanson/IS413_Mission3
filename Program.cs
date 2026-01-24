@@ -8,6 +8,7 @@ class Program
 
         while (true)
         {
+            // Option Menu
             Console.WriteLine("\n=== Food Bank Inventory System ===");
             Console.WriteLine("1) Add Food Item");
             Console.WriteLine("2) Delete Food Item");
@@ -15,6 +16,7 @@ class Program
             Console.WriteLine("4) Exit");
             Console.Write("Choose an option (1-4): ");
 
+            // Method w/ Error Handling
             int choice = ReadIntInRange(1, 4);
 
             switch (choice)
@@ -72,7 +74,7 @@ class Program
         FoodItem removed = inventory[index];
         inventory.RemoveAt(index);
 
-        Console.WriteLine($"Deleted: {removed.Name}");
+        Console.WriteLine($"Deleted: {removed.name}");
     }
 
     static void PrintInventory(List<FoodItem> inventory, bool showIndexOnly = false)
